@@ -1,0 +1,11 @@
+com\aipulse\manager\model\Course.class
+com\aipulse\manager\model\Course$Status.class
+com\aipulse\manager\controller\AffecterMoniteurController.class
+com\aipulse\manager\service\UserService.class
+com\aipulse\manager\controller\DashboardController.class
+com\aipulse\manager\App.class
+com\aipulse\manager\model\Course$Activity.class
+com\aipulse\manager\controller\AjouterMoniteurController.class
+com\aipulse\manager\model\User.class
+com\aipulse\manager\service\CourseService.class
+com\aipulse\manager\model\User$Role.class

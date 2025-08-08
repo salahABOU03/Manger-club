@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.aipulse.manager.controller.AffecterMoniteurController" spacing="10" alignment="CENTER" prefWidth="400" prefHeight="300">
+    <Label text="Affecter Moniteur à un Cours" style="-fx-font-size: 18px;" />
+    <ComboBox fx:id="coursCombo" promptText="Cours" />
+    <ComboBox fx:id="moniteurCombo" promptText="Moniteur" />
+    <Button text="Affecter" onAction="#handleAffecterMoniteur" />
+    <Label fx:id="messageLabel" textFill="green" />
+</VBox>
