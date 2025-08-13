@@ -15,6 +15,12 @@ public class Course {
     private Status status;
     private Activity activity;
 
+     /* Nouveau constructeur avec date et activité
+    public Course(LocalDateTime date, Activity activity) {
+        this.date = date;
+        this.activity = activity;
+    }*/
+
     public enum Status { EN_ATTENTE, CONFIRME, ANNULE }
     public enum Activity { SURF, WINDSURF, KITESURF, WINGFOIL }
 
@@ -35,4 +41,19 @@ public class Course {
 
     public Activity getActivity() { return activity; }
     public void setActivity(Activity activity) { this.activity = activity; }
+
+
+ @Override
+    public String toString() {
+        return "Course{" +
+                "id=" + id +
+                ", date=" + date +
+                ", moniteurId=" + (moniteur != null ? moniteur.getId() : "null") +
+                ", clientId=" + (client != null ? client.getId() : "null") +
+                ", status=" + status +
+                ", activity=" + activity +
+                '}';
+    }
+
+
 }

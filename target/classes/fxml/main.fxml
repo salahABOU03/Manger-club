@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.aipulse.manager.controller.MainController">
+
+    <!-- Barre latérale -->
+    <left>
+        <VBox spacing="15" alignment="TOP_CENTER"
+              style="-fx-background-color: #2C3E50; -fx-padding: 20;">
+            <Label text="Gestion Cours"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <Separator/>
+            <Button text="Dashboard" onAction="#showDashboard"
+                    style="-fx-text-fill: white; -fx-background-color: transparent;"/>
+            <Button text="Ajouter un Moniteur" onAction="#showAjouterMoniteur"
+                    style="-fx-text-fill: white; -fx-background-color: transparent;"/>
+            <Button text="Affecter un Moniteur" onAction="#showAffecterMoniteur"
+                    style="-fx-text-fill: white; -fx-background-color: transparent;"/>
+        </VBox>
+    </left>
+
+    <!-- Zone centrale dynamique -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 10;"/>
+    </center>
+</BorderPane>

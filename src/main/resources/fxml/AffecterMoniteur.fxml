@@ -1,12 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
 
-<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.aipulse.manager.controller.AffecterMoniteurController" spacing="10" alignment="CENTER" prefWidth="400" prefHeight="300">
-    <Label text="Affecter Moniteur à un Cours" style="-fx-font-size: 18px;" />
-    <ComboBox fx:id="coursCombo" promptText="Cours" />
-    <ComboBox fx:id="moniteurCombo" promptText="Moniteur" />
-    <Button text="Affecter" onAction="#handleAffecterMoniteur" />
-    <Label fx:id="messageLabel" textFill="green" />
+<VBox xmlns:fx="http://javafx.com/fxml" 
+      fx:controller="com.aipulse.manager.controller.AffecterMoniteurController"
+      spacing="12" alignment="CENTER" prefWidth="500" prefHeight="500"
+      style="-fx-background-color: linear-gradient(to bottom, #0077b6, #00b4d8); -fx-padding: 20; -fx-background-radius: 10;">
+    
+    <Label text="Ajouter / Affecter un Cours" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" />
+
+    <!-- Section choix ou création -->
+    <Label text="Cours existant :" style="-fx-text-fill: white; -fx-font-size: 14px;" />
+    <ComboBox fx:id="coursCombo" promptText="Sélectionner un cours existant"
+              style="-fx-background-radius: 8; -fx-font-size: 14px;" />
+
+    <Label text="Ou créer un nouveau cours :" style="-fx-text-fill: white; -fx-font-size: 14px;" />
+
+    <DatePicker fx:id="datePicker" promptText="Date du cours"
+                style="-fx-background-radius: 8; -fx-font-size: 14px;" />
+
+    <ComboBox fx:id="activityCombo" promptText="Activité"
+              style="-fx-background-radius: 8; -fx-font-size: 14px;" />
+
+    <ComboBox fx:id="clientCombo" promptText="Client"
+              style="-fx-background-radius: 8; -fx-font-size: 14px;" />
+
+    <!-- Moniteur -->
+    <ComboBox fx:id="moniteurCombo" promptText="Moniteur"
+              style="-fx-background-radius: 8; -fx-font-size: 14px;" />
+
+    <!-- Statut -->
+    <ComboBox fx:id="statusCombo" promptText="Statut"
+              style="-fx-background-radius: 8; -fx-font-size: 14px;" />
+
+    <!-- Boutons -->
+    <HBox spacing="10">
+        <Button text="Affecter / Ajouter"
+                onAction="#handleAffecterMoniteur"
+                style="-fx-background-color: #023e8a; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 16;" />
+        
+        <Button text="Retour Dashboard"
+                onAction="#handleRetourDashboard"
+                style="-fx-background-color: #0096c7; -fx-text-fill: white; -fx-background-radius: 8; -fx-padding: 8 16;" />
+    </HBox>
+
+    <Label fx:id="messageLabel" style="-fx-text-fill: #caf0f8; -fx-font-weight: bold; -fx-font-size: 14px;" />
 </VBox>
