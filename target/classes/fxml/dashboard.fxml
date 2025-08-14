@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.web.WebView?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
@@ -15,9 +16,10 @@
         </HBox>
     </top>
 
-    <!-- Zone centrale avec les deux tableaux -->
+    <!-- Zone centrale avec tableaux + météo -->
     <center>
         <HBox spacing="20" style="-fx-padding: 10;">
+            
             <!-- Tableau des cours -->
             <VBox spacing="10" VBox.vgrow="ALWAYS">
                 <Label text="Cours" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
@@ -40,6 +42,12 @@
                         <TableColumn fx:id="colMoniteurName" text="Nom d'utilisateur" prefWidth="300"/>
                     </columns>
                 </TableView>
+            </VBox>
+
+            <!-- Widget météo -->
+            <VBox spacing="10" VBox.vgrow="ALWAYS">
+                <Label text="Météo Windguru" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <WebView fx:id="weatherWebView" prefWidth="400" prefHeight="300"/>
             </VBox>
         </HBox>
     </center>

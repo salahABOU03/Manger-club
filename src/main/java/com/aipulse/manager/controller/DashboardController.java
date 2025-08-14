@@ -1,5 +1,9 @@
 package com.aipulse.manager.controller;
 
+
+import javafx.scene.web.WebView;
+import javafx.scene.web.WebEngine;
+
 import com.aipulse.manager.model.Course;
 import com.aipulse.manager.model.User;
 import com.aipulse.manager.service.CourseService;
@@ -23,6 +27,10 @@ import java.time.format.DateTimeFormatter;
 
 public class DashboardController {
 
+    
+    @FXML
+private WebView weatherWebView;
+
     @FXML private TableView<Course> courseTable;
     @FXML private TableColumn<Course, String> colCourseDate;
     @FXML private TableColumn<Course, String> colCourseActivity;
@@ -43,6 +51,19 @@ public class DashboardController {
 
         loadCourses();
         loadMoniteurs();
+
+// Charger le widget Windguru sans utiliser de Text Blocks
+String windguruHtml =
+    "<html>" +
+    "<body style='margin:0;padding:0;'>" +
+    "<iframe src='https://www.windguru.cz/26' " +  // Remplace 123456 par l'ID de ton spot
+    "width='400' height='300' frameborder='0'></iframe>" +
+    "</body>" +
+    "</html>";
+
+weatherWebView.getEngine().loadContent(windguruHtml, "text/html");
+
+        
     }
 
     private void setupCourseTable() {
