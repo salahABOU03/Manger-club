@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 public class AffecterMoniteurController {
 
@@ -24,6 +25,11 @@ public class AffecterMoniteurController {
 
     @FXML
     private DatePicker datePicker;
+
+    @FXML
+    private ComboBox<Integer> hourCombo;   // ✅ Ajouté
+    @FXML
+    private ComboBox<Integer> minuteCombo; // ✅ Ajouté
 
     @FXML
     private ComboBox<Activity> activityCombo;
@@ -52,6 +58,16 @@ public class AffecterMoniteurController {
 
         activityCombo.getItems().addAll(Activity.values());
         statusCombo.getItems().addAll(Status.values());
+
+        // ✅ Remplir les heures (0-23)
+        for (int i = 0; i < 24; i++) {
+            hourCombo.getItems().add(i);
+        }
+
+        // ✅ Remplir les minutes (0-59)
+        for (int i = 0; i < 60; i += 5) { // par pas de 5 min
+            minuteCombo.getItems().add(i);
+        }
     }
 
     @FXML
@@ -74,17 +90,21 @@ public class AffecterMoniteurController {
 
         // Cas 2 : Créer un nouveau cours avec moniteur
         LocalDate date = datePicker.getValue();
+        Integer hour = hourCombo.getValue();
+        Integer minute = minuteCombo.getValue();
         Activity activity = activityCombo.getValue();
         User client = clientCombo.getValue();
         Status status = statusCombo.getValue();
 
-        if (date == null || activity == null || client == null || status == null) {
+        if (date == null || hour == null || minute == null || activity == null || client == null || status == null) {
             messageLabel.setText("Veuillez remplir tous les champs pour créer un cours.");
             return;
         }
 
+        LocalDateTime dateTime = date.atTime(hour, minute);
+
         Course newCourse = new Course();
-        newCourse.setDate(date.atStartOfDay());
+        newCourse.setDate(dateTime);
         newCourse.setActivity(activity);
         newCourse.setClient(client);
         newCourse.setMoniteur(selectedMoniteur);

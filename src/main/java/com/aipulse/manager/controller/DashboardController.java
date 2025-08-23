@@ -44,27 +44,22 @@ private WebView weatherWebView;
     private final CourseService courseService = new CourseService();
     private final UserService userService = new UserService();
 
-    @FXML
-    public void initialize() {
-        setupCourseTable();
-        setupMoniteurTable();
+  @FXML
+public void initialize() {
+    setupCourseTable();
+    setupMoniteurTable();
 
-        loadCourses();
-        loadMoniteurs();
+    loadCourses();
+    loadMoniteurs();
 
-// Charger le widget Windguru sans utiliser de Text Blocks
-String windguruHtml =
-    "<html>" +
-    "<body style='margin:0;padding:0;'>" +
-    "<iframe src='https://www.windguru.cz/26' " +  // Remplace 123456 par l'ID de ton spot
-    "width='400' height='300' frameborder='0'></iframe>" +
-    "</body>" +
-    "</html>";
+ weatherWebView.getEngine().load(
+    "https://embed.windy.com/embed2.html?lat=31.5085&lon=-9.7599&zoom=7&level=surface&overlay=wind"
+);
 
-weatherWebView.getEngine().loadContent(windguruHtml, "text/html");
 
-        
-    }
+
+}
+
 
     private void setupCourseTable() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");

@@ -6,23 +6,18 @@
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.aipulse.manager.controller.DashboardController">
-
-    <!-- En-tête avec les boutons -->
-    <top>
-        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10;">
-            <Button text="Ajouter un Moniteur" onAction="#goToAjouterMoniteur"/>
-            <Button text="Affecter un Moniteur à un Cours" onAction="#goToAffecterMoniteur"/>
-        </HBox>
-    </top>
+            fx:controller="com.aipulse.manager.controller.DashboardController"
+            style="-fx-background-color: linear-gradient(to bottom, #0077b6, #00b4d8);">
 
     <!-- Zone centrale avec tableaux + météo -->
     <center>
-        <HBox spacing="20" style="-fx-padding: 10;">
+        <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20;">
             
             <!-- Tableau des cours -->
-            <VBox spacing="10" VBox.vgrow="ALWAYS">
-                <Label text="Cours" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <VBox spacing="10" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 15; -fx-padding: 15;">
+                <Label text="Cours" 
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
                 <TableView fx:id="courseTable" prefWidth="600">
                     <columns>
                         <TableColumn fx:id="colCourseDate" text="Date" prefWidth="150"/>
@@ -34,8 +29,10 @@
             </VBox>
 
             <!-- Tableau des moniteurs -->
-            <VBox spacing="10" VBox.vgrow="ALWAYS">
-                <Label text="Moniteurs" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <VBox spacing="10" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 15; -fx-padding: 15;">
+                <Label text="Moniteurs" 
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
                 <TableView fx:id="moniteurTable" prefWidth="400">
                     <columns>
                         <TableColumn fx:id="colMoniteurId" text="ID" prefWidth="100"/>
@@ -45,8 +42,10 @@
             </VBox>
 
             <!-- Widget météo -->
-            <VBox spacing="10" VBox.vgrow="ALWAYS">
-                <Label text="Météo Windguru" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <VBox spacing="10" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 15; -fx-padding: 15;">
+                <Label text="Météo Windguru" 
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
                 <WebView fx:id="weatherWebView" prefWidth="400" prefHeight="300"/>
             </VBox>
         </HBox>
