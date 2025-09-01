@@ -1,9 +1,5 @@
 package com.aipulse.manager.controller;
 
-
-import javafx.scene.web.WebView;
-import javafx.scene.web.WebEngine;
-
 import com.aipulse.manager.model.Course;
 import com.aipulse.manager.model.User;
 import com.aipulse.manager.service.CourseService;
@@ -19,17 +15,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.stage.Stage;
-import javafx.util.Callback;
 import javafx.beans.property.SimpleStringProperty;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
 
 public class DashboardController {
-
-    
-    @FXML
-private WebView weatherWebView;
 
     @FXML private TableView<Course> courseTable;
     @FXML private TableColumn<Course, String> colCourseDate;
@@ -44,22 +35,14 @@ private WebView weatherWebView;
     private final CourseService courseService = new CourseService();
     private final UserService userService = new UserService();
 
-  @FXML
-public void initialize() {
-    setupCourseTable();
-    setupMoniteurTable();
+    @FXML
+    public void initialize() {
+        setupCourseTable();
+        setupMoniteurTable();
 
-    loadCourses();
-    loadMoniteurs();
-
- weatherWebView.getEngine().load(
-    "https://embed.windy.com/embed2.html?lat=31.5085&lon=-9.7599&zoom=7&level=surface&overlay=wind"
-);
-
-
-
-}
-
+        loadCourses();
+        loadMoniteurs();
+    }
 
     private void setupCourseTable() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");

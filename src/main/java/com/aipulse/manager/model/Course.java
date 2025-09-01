@@ -21,7 +21,7 @@ public class Course {
         this.activity = activity;
     }*/
 
-    public enum Status { EN_ATTENTE, CONFIRME, ANNULE }
+    public enum Status { ACCEPTE , EN_ATTENTE, CONFIRME, ANNULE , REFUSE }
     public enum Activity { SURF, WINDSURF, KITESURF, WINGFOIL }
 
     public Long getId() { return id; }

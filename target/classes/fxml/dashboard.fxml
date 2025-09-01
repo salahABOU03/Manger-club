@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.web.WebView?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.aipulse.manager.controller.DashboardController"
             style="-fx-background-color: linear-gradient(to bottom, #0077b6, #00b4d8);">
 
-    <!-- Zone centrale avec tableaux + météo -->
+    <!-- Zone centrale avec tableaux -->
     <center>
         <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20;">
             
@@ -39,14 +37,6 @@
                         <TableColumn fx:id="colMoniteurName" text="Nom d'utilisateur" prefWidth="300"/>
                     </columns>
                 </TableView>
-            </VBox>
-
-            <!-- Widget météo -->
-            <VBox spacing="10" VBox.vgrow="ALWAYS"
-                  style="-fx-background-color: rgba(255,255,255,0.15); -fx-background-radius: 15; -fx-padding: 15;">
-                <Label text="Météo Windguru" 
-                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
-                <WebView fx:id="weatherWebView" prefWidth="400" prefHeight="300"/>
             </VBox>
         </HBox>
     </center>
